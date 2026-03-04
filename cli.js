@@ -112,7 +112,7 @@ function getTrailingOptions() {
 
 function getCwdPackage() {
 	try {
-		return readPkg.sync({ cwd });
+		return readPkg.sync({ cwd, normalize: false });
 	} catch (e) {
 		const [errorType] = Object.values(e);
 		error(
